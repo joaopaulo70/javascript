@@ -6,8 +6,8 @@
     <title>Primeiros passos com DOM</title>
     <style>
         body {
-            background-color: rgb(143, 177, 255);
-            color: rgb(54, 51, 51);
+            background-color: rgb(255, 254, 215);
+            color: rgb(0, 0, 0);
             font: normal 20px Arial;
         }
     </style>
@@ -15,10 +15,12 @@
 <body>
     <h1>Iniciando estudos com DOM</h1>
     <p>Aqui vai o resultado</p>
+    <p>Aprendendo a usar <strong>DOM</strong> em JavaScript</p>
     <div>Clique em mim</div>
 
     <script>
-
+        var p1 = window.document.getElementsByTagName('p')[0]
+        window.document.write('Está escrito assim: ' + p1.innerText)
     </script>
 </body>
 </html>
