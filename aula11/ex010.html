@@ -13,14 +13,22 @@
 <body>
     <h1>Sistema de Multas</h1>
     Velocidade do carro <input type="number" name="txtvel" id="txtvel"> Km/h
-    <input type="button" value="verificar">
+    <input type="button" value="verificar" onclick="calcular()">
+    <div id="res">
 
+    </div>
     <script>
-        var txtv = window.document.getElementById('txtvel')
-        txtv.addEventListener('click', calcular())
-
         function calcular() {
+            var txtv = window.document.querySelector('input#txtvel')
+            var res = window.document.querySelector('div#res')
+            var vel = Number(txtv.value)
             
+            res.innerHTML = `<p>Sua velocidade atual é de <strong>${vel}Km/h</strong></p>`
+            
+            if (vel > 60) {
+                res.innerHTML += '<p>Você está <strong>MULTADO</strong> por excesso de velocidade</p>'
+            }
+            res.innerHTML += 'Dirija sempre com cinto de segurança'
         }
     </script>
 </body>

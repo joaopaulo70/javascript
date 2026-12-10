@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>País</title>
+    <style>
+        body {
+            font: normal 20px Arial;
+        }
+    </style>
+</head>
+<body>
+    <h1>Identificador de Nacionalidade</h1>
+    Qual o seu país? <input type="text" name="txtpais" id="txtpais">
+    <input type="button" value="Confirmar" onclick="clicar()">
+    <div id="res">
+
+    </div>
+
+    <script>
+        function clicar() {
+            var país = window.document.querySelector('input#txtpais')
+            res.innerHTML = `<p>Seu país é <strong>${país.value}</strong></p>`
+
+            if (país.value.toLowerCase() == 'brasil') {
+                res.innerHTML += '<p>Você é brasileiro!</p>'
+            } else {
+                res.innerHTML += '<p>Você é estrangeiro</p>'
+            }
+        }
+    </script>
+</body>
+</html>
