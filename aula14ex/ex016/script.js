@@ -4,12 +4,12 @@ function contar() {
     var passo = Number(document.querySelector('input#passo').value)
     var contagem = document.querySelector('p#contagem')
 
-    if (!inicio || !fim || passo < 0 && inicio < 0) {
+    if (!inicio || !fim || inicio > fim) {
         contagem.innerHTML = 'Impossível contar!'
             return
     }
 
-    if (passo == 0 || !passo) {
+    if (passo == 0 || !passo || passo < 0) {
         alert('Passo inválido! Considerando PASSO 1')
         passo = 1
     }
@@ -17,12 +17,7 @@ function contar() {
     contagem.innerHTML = 'Contando: <br>'
 
     for (inicio; inicio <= fim; inicio += passo) {  
-        contagem.innerHTML += `${inicio} `
-
-        if (inicio + passo <= fim) {
-            contagem.innerHTML += `👉 `
-        } else {
-            contagem.innerHTML += `🏁`
-        }
+        contagem.innerHTML += ` ${inicio} 👉`
     }
+    contagem.innerHTML += ` 🏁`
 }
