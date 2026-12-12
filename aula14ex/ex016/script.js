@@ -1,23 +1,38 @@
 function contar() {
-    var inicio = Number(document.querySelector('input#inicio').value)
-    var fim = Number(document.querySelector('input#fim').value)
-    var passo = Number(document.querySelector('input#passo').value)
-    var contagem = document.querySelector('p#contagem')
+    const inicioTexto = document.querySelector('input#inicio').value.trim()
+    const fimTexto = document.querySelector('input#fim').value.trim()
+    const passoTexto = document.querySelector('input#passo').value.trim()
+    const contagem = document.querySelector('div#contagem')
 
-    if (!inicio || !fim || inicio > fim) {
+    if (inicioTexto === '' || fimTexto === '') {
+        // Verifica se os inputs estão vazios
         contagem.innerHTML = 'Impossível contar!'
-            return
+        return
     }
 
-    if (passo == 0 || !passo || passo < 0) {
+    let inicio = Number(inicioTexto)
+    const fim = Number(fimTexto)
+    let passo = Number(passoTexto)
+    // Formata os números para o tipo Number()
+
+    if (!Number.isFinite(passo) || passo <= 0) {
+        // Verifica se passo é um número finito e não é um NaN, ou se é negativo
         alert('Passo inválido! Considerando PASSO 1')
         passo = 1
     }
 
     contagem.innerHTML = 'Contando: <br>'
 
-    for (inicio; inicio <= fim; inicio += passo) {  
-        contagem.innerHTML += ` ${inicio} 👉`
+    if (inicio <= fim) {
+        // Contagem Crescente
+        for (; inicio <= fim; inicio += passo) {  
+            contagem.innerHTML += ` ${inicio} 👉`
+        }
+    } else {
+        // Contagem Regressiva
+        for (; inicio >= fim; inicio -= passo) {
+            contagem.innerHTML += ` ${inicio} 👉`
+        }
     }
     contagem.innerHTML += ` 🏁`
 }
