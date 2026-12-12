@@ -1,0 +1,31 @@
+@charset 'UTF-8';
+
+body {
+    font: normal 20px Arial;
+    background-color: #397FD0;
+    color: white;
+}
+
+h1 {
+    text-align: center;
+}
+
+section {
+    background-color: white;
+    color: black;
+    width: 70%;
+    margin: auto;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 3px 5px 5px rgba(0, 0, 0, 0.521)
+}
+
+footer {
+    text-align: center;
+    margin: 10px;
+}
+
+img#foto {
+    display: none;
+    margin: auto;
+}
