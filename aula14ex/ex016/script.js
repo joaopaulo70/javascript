@@ -1,10 +1,10 @@
 function contar() {
-    var inicio = document.querySelector('input#inicio')
-    var fim = document.querySelector('input#fim')
-    var passo = document.querySelector('input#passo')
+    var inicio = document.querySelector('input#inicio').value
+    var fim = document.querySelector('input#fim').value
+    var passo = document.querySelector('input#passo').value
     var contagem = document.querySelector('p#contagem')
 
-    for (inicio.value; fim.value; inicio.value += passo.value) {
-        contagem.innerHTML = `${inicio.value}, `
+    for (inicio; fim; inicio += passo) {
+        contagem.innerHTML = `${inicio}, `
     }
 }
