@@ -1,16 +1,20 @@
 let dados = []
+let finalizado = false
+const lista = document.querySelector('#valor')
+
 function adicionar(n) {
-    if (n >= 1 && n <= 100 && !dados.includes(n)) {
+    if (n >= 1 && n <= 100 && !dados.includes(n)) /*verifica se não está vazio, se é um número e se está entre 1 e 100*/ {
         const resultAnterior = document.querySelector('div#res p')
 
         if (resultAnterior) {
-            resultAnterior.remove()
+            resultAnterior.remove() // Limpa os resultados anteriores ao novo número adicionado
         }
 
-        dados.push(n)
+        dados.push(n) // Adiciona o número á lista
+        finalizado = false
         const opcao = document.createElement('option')
         opcao.textContent = `Valor ${n} adicionado`
-        lista = document.querySelector('#valor')
+
         lista.appendChild(opcao)
 
     } else {
@@ -22,10 +26,12 @@ function adicionar(n) {
 
 function finalizar() {
     if (dados.length === 0) {
-        alert('Adicione valores antes de finalizar!')
+        alert('Adicione valores antes de finalizar!') // Verifica se array está vazio
         return
     }
 
+    if (finalizado) return // Finaliza a função para que não seja criado dois blocos de texto iguais, de modo que ao apertar o botão pela segunda vez não aconteça nada
+ 
     const total = dados.length
     const maior = Math.max(...dados)
     const menor = Math.min(...dados)
@@ -39,4 +45,19 @@ function finalizar() {
     result.innerHTML += `Somando todos os valores, temos ${soma}.<br>`
     result.innerHTML += `A média dos valores digitados é ${media.toFixed(2)}.`
     document.querySelector('div#res').appendChild(result)
+
+    finalizado = true
+}
+
+function limpar() {
+    dados = []
+    lista.innerHTML = ''
+    finalizado = false
+
+    const resultado = document.querySelector('div#res p')
+    if (resultado) /* Limpa os resultados da função finalizar() */ {
+        resultado.remove()
+    }
+
+    document.querySelector('#numero').value = ''
 }
