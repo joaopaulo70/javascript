@@ -24,6 +24,7 @@ function adicionar(n) {
     }
 
     caixa.value = '' // Limpa a caixa do input
+    caixa.focus()
 }
 
 function finalizar() {
