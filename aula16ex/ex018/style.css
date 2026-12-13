@@ -29,3 +29,7 @@ select {
     margin-top: 10px;
     width: 200px;
 }
+
+p {
+    line-height: 1.6;
+}

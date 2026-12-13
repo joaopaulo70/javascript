@@ -16,10 +16,10 @@
             <input type="number" name="numero" id="numero">
             <input type="button" value="Adicionar" id="adic" onclick="adicionar(document.querySelector('#numero').valueAsNumber)">
         </div>
-        <div>
+        <div id="res">
             <select name="valor" id="valor" size="10">
-            </select>
-            <input type="button" value="Finalizar">
+            </select><br>
+            <input type="button" value="Finalizar" onclick="finalizar()">
         </div>
     </section>
     <footer>
